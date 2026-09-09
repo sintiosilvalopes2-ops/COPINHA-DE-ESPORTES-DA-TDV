@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copinha de Esportes TDV</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --text-color: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .team-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            width: 300px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .team-card h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-top: 0;
+            border-bottom: 2px solid #334155;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background-color: #0f172a;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        button {
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            background-color: var(--primary);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .players-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .players-list li {
+            background-color: #0f172a;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--primary);
+        }
+
+        .empty-msg {
+            color: var(--text-secondary);
+            font-style: italic;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🏆 Copinha de Esportes TDV 🏆</h1>
+        <p class="subtitle">Inscreva-se no seu time e garanta sua vaga na competição!</p>
+    </header>
+
+    <div class="container">
+        <!-- Time TDV -->
+        <div class="team-card">
+            <h2>Time TDV</h2>
+            <div class="form-group">
+                <input type="text" id="input-tdv" placeholder="Digite seu nome...">
+                <button onclick="adicionarJogador('tdv')">Inscrever-se</button>
+            </div>
+            <h3>Inscritos:</h3>
+            <ul id="lista-tdv" class="players-list"></ul>
+        </div>
+
+        <!-- Time KHATOM -->
+        <div class="team-card">
+            <h2>Time KHATOM</h2>
+            <div class="form-group">
+                <input type="text" id="input-khatom" placeholder="Digite seu nome...">
+                <button onclick="adicionarJogador('khatom')">Inscrever-se</button>
+            </div>
+            <h3>Inscritos:</h3>
+            <ul id="lista-khatom" class="players-list"></ul>
+        </div>
+
+        <!-- Time VERDIMIDOS -->
+        <div class="team-card">
+            <h2>Time VERDIMIDOS</h2>
+            <div class="form-group">
+                <input type="text" id="input-verdimidos" placeholder="Digite seu nome...">
+                <button onclick="adicionarJogador('verdimidos')">Inscrever-se</button>
+            </div>
+            <h3>Inscritos:</h3>
+            <ul id="lista-verdimidos" class="players-list"></ul>
+        </div>
+    </div>
+
+    <script>
+        // Função para carregar os jogadores do LocalStorage ao abrir a página
+        document.addEventListener("DOMContentLoaded", () => {
+            carregarJogadores('tdv');
+            carregarJogadores('khatom');
+            carregarJogadores('verdimidos');
+        });
+
+        // Função para adicionar um novo jogador
+        function adicionarJogador(time) {
+            const input = document.getElementById(`input-${time}`);
+            const nome = input.value.trim();
+
+            if (nome === "") {
+                alert("Por favor, digite seu nome antes de se inscrever!");
+                return;
+            }
+
+            // Pega a lista atual do time no LocalStorage (ou cria uma nova se vazia)
+            let jogadores = JSON.parse(localStorage.getItem(`copinha_${time}`)) || [];
+            
+            // Adiciona o novo nome
+            jogadores.push(nome);
+
+            // Salva de volta no LocalStorage do navegador
+            localStorage.setItem(`copinha_${time}`, JSON.stringify(jogadores));
+
+            // Limpa o campo de texto
+            input.value = "";
+
+            // Atualiza a tela
+            carregarJogadores(time);
+        }
+
+        // Função para exibir a lista de jogadores salvos na tela
+        function carregarJogadores(time) {
+            const listaElement = document.getElementById(`lista-${time}`);
+            const jogadores = JSON.parse(localStorage.getItem(`copinha_${time}`)) || [];
+
+            listaElement.innerHTML = "";
+
+            if (jogadores.length === 0) {
+                listaElement.innerHTML = '<li class="empty-msg">Nenhum inscrito ainda</li>';
+                return;
+            }
+
+            jogadores.forEach((nome, index) => {
+                const li = document.createElement("li");
+                li.textContent = `${index + 1}. ${nome}`;
+                listaElement.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
